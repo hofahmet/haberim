@@ -5,7 +5,6 @@
     "https://www.theguardian.com/science/psychology/rss",
     "https://psyche.co/feed"]},
   {"id":"egitim","name":"Eğitim","emoji":"🎓","feeds":[
-    "https://www.sciencedaily.com/rss/science_society/education_and_learning.xml",
     "https://www.sciencedaily.com/rss/mind_brain/intelligence.xml",
     "https://hechingerreport.org/feed/",
     "https://theconversation.com/us/education/articles.atom",
