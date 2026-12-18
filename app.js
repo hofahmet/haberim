@@ -83,7 +83,30 @@ async function load(force) {
     if (!S.data) S.data = { topics: [], items: [] };
   }
   renderChips(); renderList(); renderSettings();
+  if (!LS.get('onboarded', false) && S.data.topics.length) openOnb();
 }
+
+/* ---------- İlk açılış: kartlarla konu seçimi ---------- */
+let pick = new Set();
+function openOnb() {
+  pick = new Set(LS.get('onboarded', false) ? activeTopics().map(t => t.id) : []);
+  $('#onb-grid').innerHTML = S.data.topics.map(t => `<button class="tc ${pick.has(t.id) ? 'on' : ''}" data-t="${t.id}"><span class="e">${t.emoji}</span><b>${esc(t.name)}</b><small>${esc(t.desc || '')}</small></button>`).join('');
+  updOnb(); $('#onb').hidden = false; $('#onb').scrollTop = 0;
+}
+function updOnb() { const n = pick.size; $('#onb-go').disabled = !n; $('#onb-go').textContent = n ? `Başla (${n} konu)` : 'En az bir konu seç'; }
+$('#onb-grid').onclick = e => {
+  const c = e.target.closest('.tc'); if (!c) return;
+  const id = c.dataset.t; pick.has(id) ? pick.delete(id) : pick.add(id);
+  c.classList.toggle('on', pick.has(id)); updOnb();
+};
+$('#onb-go').onclick = () => {
+  S.data.topics.forEach(t => S.topicOn[t.id] = pick.has(t.id));
+  LS.set('topicOn', S.topicOn); LS.set('onboarded', true);
+  $('#onb').hidden = true; S.chip = 'all';
+  renderChips(); renderList(); renderSettings();
+  document.querySelector('.tabbar button[data-view=news]').click();
+};
+$('#re-onb').onclick = openOnb;
 const isOn = t => S.topicOn[t.id] ?? !t.off;
 const activeTopics = () => S.data.topics.filter(isOn);
 

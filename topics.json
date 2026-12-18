@@ -1,41 +1,120 @@
 [
-  {"id":"psikoloji","name":"Psikoloji","emoji":"🧠","feeds":[
-    "https://www.psypost.org/feed/",
-    "https://www.sciencedaily.com/rss/mind_brain/psychology.xml",
-    "https://www.theguardian.com/science/psychology/rss",
-    "https://psyche.co/feed"]},
-  {"id":"egitim","name":"Eğitim","emoji":"🎓","feeds":[
-    "https://www.sciencedaily.com/rss/mind_brain/intelligence.xml",
-    "https://hechingerreport.org/feed/",
-    "https://theconversation.com/us/education/articles.atom",
-    "https://www.theguardian.com/education/rss"]},
-  {"id":"yapay-zeka","name":"Yapay Zeka","emoji":"🤖","feeds":[
-    "https://www.theguardian.com/technology/artificialintelligenceai/rss",
-    "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-    "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml"]},
-  {"id":"tarih","name":"Dünya Tarihi","emoji":"🏛️","feeds":[
-    "https://www.smithsonianmag.com/rss/history/",
-    "https://www.sciencedaily.com/rss/fossils_ruins/archaeology.xml",
-    "https://www.sciencedaily.com/rss/fossils_ruins/ancient_civilizations.xml",
-    "https://www.theguardian.com/science/archaeology/rss"]},
-  {"id":"beyin-bilim","name":"Beyin ve Bilim","emoji":"🔬","feeds":[
-    "https://www.quantamagazine.org/feed/",
-    "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml",
-    "https://knowablemagazine.org/rss"]},
-  {"id":"fikir","name":"Fikir ve Uzun Okuma","emoji":"💡","feeds":[
-    "https://aeon.co/feed.rss",
-    "https://www.theguardian.com/news/series/the-long-read/rss"]},
-  {"id":"dunya","name":"Dünyada Bugün","emoji":"🌍","max":8,"feeds":[
-    "https://feeds.bbci.co.uk/news/world/rss.xml",
-    "https://www.theguardian.com/world/rss"]},
-  {"id":"ekonomi","name":"Ekonomi","emoji":"💰","max":8,"feeds":[
-    "https://www.theguardian.com/business/economics/rss",
-    "https://feeds.bbci.co.uk/news/business/rss.xml"]},
-  {"id":"kisiler","name":"Takip Ettiklerim (TR)","emoji":"👤","lang":"tr","people":[
-    "Ayşe Bilge Selçuk","Sinan Canan","Kemal Sayar","Acar Baltaş","Üstün Dökmen"]},
-  {"id":"futbol","name":"Futbol","emoji":"⚽","off":true,"max":10,"feeds":[
-    "https://www.theguardian.com/football/arsenal/rss",
-    "https://www.theguardian.com/football/manchestercity/rss",
-    "https://www.theguardian.com/football/barcelona/rss",
-    "https://www.theguardian.com/football/realmadrid/rss"]}
+ {
+  "id": "psikoloji",
+  "name": "Psikoloji",
+  "emoji": "🧠",
+  "feeds": [
+   "https://www.psypost.org/feed/",
+   "https://www.sciencedaily.com/rss/mind_brain/psychology.xml",
+   "https://www.theguardian.com/science/psychology/rss",
+   "https://psyche.co/feed"
+  ],
+  "desc": "Yeni araştırmalar, zihin ve davranış"
+ },
+ {
+  "id": "egitim",
+  "name": "Eğitim",
+  "emoji": "🎓",
+  "feeds": [
+   "https://www.sciencedaily.com/rss/mind_brain/intelligence.xml",
+   "https://hechingerreport.org/feed/",
+   "https://theconversation.com/us/education/articles.atom",
+   "https://www.theguardian.com/education/rss"
+  ],
+  "desc": "Öğrenme, okul ve eğitim araştırmaları"
+ },
+ {
+  "id": "yapay-zeka",
+  "name": "Yapay Zeka",
+  "emoji": "🤖",
+  "feeds": [
+   "https://www.theguardian.com/technology/artificialintelligenceai/rss",
+   "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+   "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml"
+  ],
+  "desc": "Yapay zekadaki gelişmeler ve etkileri"
+ },
+ {
+  "id": "tarih",
+  "name": "Dünya Tarihi",
+  "emoji": "🏛️",
+  "feeds": [
+   "https://www.smithsonianmag.com/rss/history/",
+   "https://www.sciencedaily.com/rss/fossils_ruins/archaeology.xml",
+   "https://www.sciencedaily.com/rss/fossils_ruins/ancient_civilizations.xml",
+   "https://www.theguardian.com/science/archaeology/rss"
+  ],
+  "desc": "Tarih, arkeoloji ve eski uygarlıklar"
+ },
+ {
+  "id": "beyin-bilim",
+  "name": "Beyin ve Bilim",
+  "emoji": "🔬",
+  "feeds": [
+   "https://www.quantamagazine.org/feed/",
+   "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml",
+   "https://knowablemagazine.org/rss"
+  ],
+  "desc": "Beyin, bilim ve keşifler"
+ },
+ {
+  "id": "fikir",
+  "name": "Fikir ve Uzun Okuma",
+  "emoji": "💡",
+  "feeds": [
+   "https://aeon.co/feed.rss",
+   "https://www.theguardian.com/news/series/the-long-read/rss"
+  ],
+  "desc": "Düşündüren uzun yazılar ve denemeler"
+ },
+ {
+  "id": "dunya",
+  "name": "Dünyada Bugün",
+  "emoji": "🌍",
+  "max": 8,
+  "feeds": [
+   "https://feeds.bbci.co.uk/news/world/rss.xml",
+   "https://www.theguardian.com/world/rss"
+  ],
+  "desc": "Dünyadaki önemli gelişmeler"
+ },
+ {
+  "id": "ekonomi",
+  "name": "Ekonomi",
+  "emoji": "💰",
+  "max": 8,
+  "feeds": [
+   "https://www.theguardian.com/business/economics/rss",
+   "https://feeds.bbci.co.uk/news/business/rss.xml"
+  ],
+  "desc": "Ekonomi ve iş dünyası"
+ },
+ {
+  "id": "kisiler",
+  "name": "Takip Ettiklerim (TR)",
+  "emoji": "👤",
+  "lang": "tr",
+  "people": [
+   "Ayşe Bilge Selçuk",
+   "Sinan Canan",
+   "Kemal Sayar",
+   "Acar Baltaş",
+   "Üstün Dökmen"
+  ],
+  "desc": "Sinan Canan, Ayşe Bilge Selçuk ve diğerleri"
+ },
+ {
+  "id": "futbol",
+  "name": "Futbol",
+  "emoji": "⚽",
+  "off": true,
+  "max": 10,
+  "feeds": [
+   "https://www.theguardian.com/football/arsenal/rss",
+   "https://www.theguardian.com/football/manchestercity/rss",
+   "https://www.theguardian.com/football/barcelona/rss",
+   "https://www.theguardian.com/football/realmadrid/rss"
+  ],
+  "desc": "Arsenal, Man City, Barcelona, Real Madrid"
+ }
 ]

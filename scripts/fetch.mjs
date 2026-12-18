@@ -251,7 +251,7 @@ async function main() {
   fresh.sort((a, b) => new Date(b.date) - new Date(a.date));
   const out = {
     updated: new Date().toISOString(),
-    topics: topics.map(t => ({ id: t.id, name: t.name, emoji: t.emoji, lang: t.lang || 'en', off: !!t.off })),
+    topics: topics.map(t => ({ id: t.id, name: t.name, emoji: t.emoji, desc: t.desc || '', lang: t.lang || 'en', off: !!t.off })),
     items: fresh
   };
   await fs.writeFile(path.join(DATA, 'index.json'), JSON.stringify(out));

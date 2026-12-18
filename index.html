@@ -37,6 +37,7 @@
   <section class="pad">
     <h3>Konularım</h3>
     <div id="topic-toggles"></div>
+    <p><button class="btn" id="re-onb">Konuları kartlarla yeniden seç</button></p>
     <p class="muted small">Yeni bir konu ya da takip edilecek kişi eklemek için topics.json dosyasına eklemek yeterli (ya da bana yaz, eklerim).</p>
   </section>
   <section class="pad">
@@ -83,6 +84,14 @@
     <button class="btn" id="pop-save">⭐ Kaydet</button>
   </div>
 </div>
+<section id="onb" hidden>
+  <div class="onb-in">
+    <h2>Neleri okumak istersin?</h2>
+    <p class="muted">İlgilendiğin konulara dokun. Sonra Ayarlar'dan istediğin zaman değiştirebilirsin.</p>
+    <div id="onb-grid" class="onb-grid"></div>
+  </div>
+  <div class="onb-bar"><button id="onb-go" class="go" disabled>Konu seç</button></div>
+</section>
 <div id="toast" class="toast" hidden></div>
 
 <script src="app.js"></script>
