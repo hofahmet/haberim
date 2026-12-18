@@ -38,7 +38,8 @@ async function get1(url, ms) {
 
 const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@', textNodeName: '#t', processEntities: true, htmlEntities: true });
 const txt = v => v == null ? '' : typeof v === 'string' ? v : Array.isArray(v) ? txt(v[0]) : (v['#t'] ?? v['@href'] ?? '').toString();
-const clean = s => s.replace(/\s+/g, ' ').trim();
+const ENT = { quot: '"', amp: '&', apos: "'", '#39': "'", lt: '<', gt: '>', nbsp: ' ', '#8217': '’', '#8216': '‘', '#8220': '“', '#8221': '”' };
+const clean = s => s.replace(/&(quot|amp|apos|#39|lt|gt|nbsp|#8217|#8216|#8220|#8221);/g, (m, k) => ENT[k]).replace(/\s+/g, ' ').trim();
 function strip(html) {
   if (!html) return '';
   return clean(new JSDOM(`<body>${html}</body>`, { virtualConsole: vc }).window.document.body.textContent || '');

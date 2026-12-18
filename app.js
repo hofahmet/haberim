@@ -15,7 +15,8 @@ const S = {
   mode: LS.get('mode', 'en'),
   hintSeen: LS.get('hintSeen', false)
 };
-const esc = s => (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const unent = s => (s || '').replace(/&(quot|amp|#39|apos);/g, (m, k) => ({ quot: '"', amp: '&', '#39': "'", apos: "'" }[k]));
+const esc = s => unent(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 1800); }
 function ago(iso) {
   const m = Math.round((Date.now() - new Date(iso)) / 6e4);
