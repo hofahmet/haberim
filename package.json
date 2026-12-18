@@ -1,0 +1,11 @@
+{
+  "name": "haberim",
+  "private": true,
+  "type": "module",
+  "scripts": { "fetch": "node scripts/fetch.mjs" },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "fast-xml-parser": "^5.2.0",
+    "jsdom": "^26.1.0"
+  }
+}

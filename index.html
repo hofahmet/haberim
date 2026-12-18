@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haberim</title>
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Haberim">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Haberim</h1>
+  <span id="updated" class="muted"></span>
+  <button id="refresh" class="icon" aria-label="Yenile">⟳</button>
+</header>
+
+<main id="view-news" class="view">
+  <nav id="chips" class="chips"></nav>
+  <div id="list"></div>
+</main>
+
+<main id="view-words" class="view" hidden>
+  <h2 class="pad">Kelimelerim</h2>
+  <p class="pad muted">Okurken basılı tutup kaydettiğin kelimeler burada.</p>
+  <div id="words"></div>
+</main>
+
+<main id="view-settings" class="view" hidden>
+  <h2 class="pad">Ayarlar</h2>
+  <section class="pad">
+    <h3>Konularım</h3>
+    <div id="topic-toggles"></div>
+    <p class="muted small">Yeni bir konu ya da takip edilecek kişi eklemek için topics.json dosyasına eklemek yeterli (ya da bana yaz, eklerim).</p>
+  </section>
+  <section class="pad">
+    <h3>Okuma</h3>
+    <label class="row">Başlıkların altında Türkçesi <input type="checkbox" id="opt-titletr"></label>
+    <label class="row">Yazı boyutu
+      <span><button class="btn" id="font-down">A−</button> <button class="btn" id="font-up">A+</button></span></label>
+    <label class="row">Okunanları gizle <input type="checkbox" id="opt-hideread"></label>
+  </section>
+  <section class="pad">
+    <h3>Nasıl kullanılır?</h3>
+    <ul class="small">
+      <li><b>Cümleye dokun:</b> o cümle Türkçe ↔ İngilizce döner.</li>
+      <li><b>Kelimeye basılı tut:</b> kelimenin anlamı çıkar, kaydedebilir ve dinleyebilirsin.</li>
+      <li>Okuyucunun üstündeki <b>EN / TR / EN+TR</b> düğmeleriyle tüm yazının dilini değiştirirsin.</li>
+    </ul>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-view="news" class="on"><span>📰</span>Haberler</button>
+  <button data-view="words"><span>⭐</span>Kelimeler</button>
+  <button data-view="settings"><span>⚙️</span>Ayarlar</button>
+</nav>
+
+<article id="reader" hidden>
+  <header class="rbar">
+    <button id="r-back" class="icon" aria-label="Geri">←</button>
+    <div class="seg" id="r-mode">
+      <button data-m="en">EN</button><button data-m="tr">TR</button><button data-m="both">EN+TR</button>
+    </div>
+    <a id="r-link" class="icon" target="_blank" rel="noopener" aria-label="Kaynağa git">↗</a>
+  </header>
+  <div id="r-body" class="rbody"></div>
+</article>
+
+<div id="pop" class="pop" hidden>
+  <div class="pop-h"><b id="pop-w"></b><button id="pop-x" class="icon">✕</button></div>
+  <div id="pop-tr" class="pop-tr"></div>
+  <div id="pop-alt" class="muted small"></div>
+  <div class="pop-a">
+    <button class="btn" id="pop-say">🔊 Dinle</button>
+    <button class="btn" id="pop-sent">🔊 Cümle</button>
+    <button class="btn" id="pop-save">⭐ Kaydet</button>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
