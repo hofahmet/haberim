@@ -14,7 +14,7 @@ const KEEP_DAYS = 7;
 const MAX_AGE_DAYS = 4;          // bundan eski haberi yeni olarak almayız
 const PER_FEED = 5;
 const PER_TOPIC = 12;
-const TR_BUDGET = Number(process.env.TR_BUDGET || 120000); // tur başına çeviri karakter sınırı
+const TR_BUDGET = Number(process.env.TR_BUDGET || 200000); // tur başına çeviri karakter sınırı
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
 const log = (...a) => console.log(...a);
@@ -23,6 +23,10 @@ const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12)
 const vc = new VirtualConsole();
 
 async function get(url, ms = 20000) {
+  try { return await get1(url, ms); }
+  catch (e) { if (!/HTTP (403|429|5\d\d)|abort/i.test(e.message)) throw e; await sleep(4000); return get1(url, ms); }
+}
+async function get1(url, ms) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms);
   try {
@@ -189,6 +193,7 @@ async function main() {
           const host = new URL(f).hostname.replace(/^www\.|^feeds\./, '');
           items.forEach(i => i.source = i.source || host);
           cand.push(...items); feedReport[f] = items.length;
+          await sleep(600);
         } catch (e) { feedReport[f] = 'HATA ' + e.message; log('  ! besleme', f, e.message); }
       }
     }

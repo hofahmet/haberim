@@ -5,7 +5,8 @@
     "https://www.theguardian.com/science/psychology/rss",
     "https://psyche.co/feed"]},
   {"id":"egitim","name":"Eğitim","emoji":"🎓","feeds":[
-    "https://www.sciencedaily.com/rss/mind_brain/education_and_learning.xml",
+    "https://www.sciencedaily.com/rss/science_society/education_and_learning.xml",
+    "https://www.sciencedaily.com/rss/mind_brain/intelligence.xml",
     "https://hechingerreport.org/feed/",
     "https://theconversation.com/us/education/articles.atom",
     "https://www.theguardian.com/education/rss"]},
@@ -16,7 +17,7 @@
   {"id":"tarih","name":"Dünya Tarihi","emoji":"🏛️","feeds":[
     "https://www.smithsonianmag.com/rss/history/",
     "https://www.sciencedaily.com/rss/fossils_ruins/archaeology.xml",
-    "https://www.livescience.com/archaeology/feed",
+    "https://www.sciencedaily.com/rss/fossils_ruins/ancient_civilizations.xml",
     "https://www.theguardian.com/science/archaeology/rss"]},
   {"id":"beyin-bilim","name":"Beyin ve Bilim","emoji":"🔬","feeds":[
     "https://www.quantamagazine.org/feed/",
