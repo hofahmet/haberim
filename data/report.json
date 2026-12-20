@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-20T17:20:00.545Z",
- "trUsed": 104026,
+ "updated": "2026-12-20T21:34:58.229Z",
+ "trUsed": 59225,
  "blocked": false,
  "feeds": {
   "https://www.psypost.org/feed/": 5,
   "https://www.sciencedaily.com/rss/mind_brain/psychology.xml": 0,
-  "https://www.theguardian.com/science/psychology/rss": 3,
+  "https://www.theguardian.com/science/psychology/rss": 4,
   "https://psyche.co/feed": 3,
   "https://www.sciencedaily.com/rss/mind_brain/intelligence.xml": 1,
   "https://hechingerreport.org/feed/": 2,
@@ -29,7 +29,7 @@
   "https://feeds.bbci.co.uk/news/business/rss.xml": 5,
   "https://news.google.com/rss/search?q=%22Ay%C5%9Fe%20Bilge%20Sel%C3%A7uk%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://news.google.com/rss/search?q=%22Sinan%20Canan%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
-  "https://news.google.com/rss/search?q=%22Kemal%20Sayar%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 2,
+  "https://news.google.com/rss/search?q=%22Kemal%20Sayar%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 3,
   "https://news.google.com/rss/search?q=%22Acar%20Balta%C5%9F%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://news.google.com/rss/search?q=%22%C3%9Cst%C3%BCn%20D%C3%B6kmen%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://www.theguardian.com/football/arsenal/rss": 5,
