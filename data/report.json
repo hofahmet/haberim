@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T21:34:58.229Z",
- "trUsed": 59225,
+ "updated": "2026-12-21T05:34:55.924Z",
+ "trUsed": 78519,
  "blocked": false,
  "feeds": {
   "https://www.psypost.org/feed/": 5,
@@ -15,26 +15,26 @@
   "https://www.technologyreview.com/topic/artificial-intelligence/feed": 1,
   "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": 2,
   "https://www.smithsonianmag.com/rss/history/": 1,
-  "https://www.sciencedaily.com/rss/fossils_ruins/archaeology.xml": 4,
-  "https://www.sciencedaily.com/rss/fossils_ruins/ancient_civilizations.xml": 2,
+  "https://www.sciencedaily.com/rss/fossils_ruins/archaeology.xml": 3,
+  "https://www.sciencedaily.com/rss/fossils_ruins/ancient_civilizations.xml": 1,
   "https://www.theguardian.com/science/archaeology/rss": 0,
   "https://www.quantamagazine.org/feed/": 1,
   "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml": 2,
-  "https://knowablemagazine.org/rss": 1,
+  "https://knowablemagazine.org/rss": 0,
   "https://aeon.co/feed.rss": 3,
   "https://www.theguardian.com/news/series/the-long-read/rss": 2,
   "https://feeds.bbci.co.uk/news/world/rss.xml": 5,
   "https://www.theguardian.com/world/rss": 5,
-  "https://www.theguardian.com/business/economics/rss": 5,
+  "https://www.theguardian.com/business/economics/rss": "HATA HTTP 403",
   "https://feeds.bbci.co.uk/news/business/rss.xml": 5,
   "https://news.google.com/rss/search?q=%22Ay%C5%9Fe%20Bilge%20Sel%C3%A7uk%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://news.google.com/rss/search?q=%22Sinan%20Canan%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
-  "https://news.google.com/rss/search?q=%22Kemal%20Sayar%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 3,
+  "https://news.google.com/rss/search?q=%22Kemal%20Sayar%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://news.google.com/rss/search?q=%22Acar%20Balta%C5%9F%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://news.google.com/rss/search?q=%22%C3%9Cst%C3%BCn%20D%C3%B6kmen%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://www.theguardian.com/football/arsenal/rss": 5,
   "https://www.theguardian.com/football/manchestercity/rss": 4,
   "https://www.theguardian.com/football/barcelona/rss": 1,
-  "https://www.theguardian.com/football/realmadrid/rss": 0
+  "https://www.theguardian.com/football/realmadrid/rss": 1
  }
 }
