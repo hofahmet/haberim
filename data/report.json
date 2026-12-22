@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-22T16:46:41.182Z",
- "trUsed": 199130,
+ "updated": "2026-12-22T23:04:32.176Z",
+ "trUsed": 178726,
  "blocked": false,
  "feeds": {
   "https://www.psypost.org/feed/": 5,
   "https://www.sciencedaily.com/rss/mind_brain/psychology.xml": 2,
-  "https://www.theguardian.com/science/psychology/rss": 5,
+  "https://www.theguardian.com/science/psychology/rss": 4,
   "https://psyche.co/feed": 4,
   "https://www.sciencedaily.com/rss/mind_brain/intelligence.xml": 2,
-  "https://hechingerreport.org/feed/": 5,
+  "https://hechingerreport.org/feed/": 4,
   "https://theconversation.com/us/education/articles.atom": 0,
-  "https://www.theguardian.com/education/rss": 4,
+  "https://www.theguardian.com/education/rss": 5,
   "https://www.theguardian.com/technology/artificialintelligenceai/rss": 5,
   "https://www.technologyreview.com/topic/artificial-intelligence/feed": 2,
   "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": 2,
@@ -33,7 +33,7 @@
   "https://news.google.com/rss/search?q=%22Acar%20Balta%C5%9F%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://news.google.com/rss/search?q=%22%C3%9Cst%C3%BCn%20D%C3%B6kmen%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://www.theguardian.com/football/arsenal/rss": 5,
-  "https://www.theguardian.com/football/manchestercity/rss": 5,
+  "https://www.theguardian.com/football/manchestercity/rss": 4,
   "https://www.theguardian.com/football/barcelona/rss": 1,
   "https://www.theguardian.com/football/realmadrid/rss": 2
  }
