@@ -1,5 +1,5 @@
-const V = 'haberim-v6';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js', 'dialogs.css', 'manifest.webmanifest', 'icons/icon-192.png',
+const V = 'haberim-v7';
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js', 'roleplay.js', 'dialogs.css', 'manifest.webmanifest', 'icons/icon-192.png',
   ...['01-havayolu', '02-ulasim', '03-konaklama', '04-yeme-icme', '05-alisveris', '06-eglence', '07-saglik', '08-hizmetler', '09-okul', '10-is', '11-ev', '12-sosyal'].map(f => `dialogs/${f}.txt`)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))); self.clients.claim(); });

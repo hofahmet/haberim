@@ -102,11 +102,14 @@
     const m = $('#r-body .rmeta');
     if (!R || !String(R.it.id).startsWith('talk-') || !m || $('#talk-play')) return;
     const b = document.createElement('button'); b.id = 'talk-play'; b.className = 'btn';
-    m.after(b); btn(false); run++;
+    const c = document.createElement('div'); c.id = 'talk-role';
+    c.innerHTML = '<button data-m="metin">🎤 Hazır metinle konuş<small>Rolünü oku, uygulama karşılık versin</small></button><button data-m="ai">✨ Doğaçlama konuş<small>Yapay zekayla serbest sohbet</small></button>';
+    c.onclick = e => { const x = e.target.closest('button'); if (x) { stop(); Rol.open(cur, x.dataset.m); } };
+    m.after(b, c); btn(false); run++;
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     b.onclick = () => b.textContent.startsWith('⏹') ? stop() : play();
   }).observe($('#r-body'), { childList: true });
-  addEventListener('popstate', () => { if (cur) { stop(); cur = null; } });
+  addEventListener('popstate', e => { if (cur && !e.state?.r) { stop(); cur = null; } });
 
   $('#talk-chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; D.cat = b.dataset.c; D.q = $('#talk-q').value = ''; render(); };
   $('#talk-q').oninput = e => { D.q = e.target.value.trim(); if (D.groups) render(); };
