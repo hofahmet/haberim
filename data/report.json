@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22T23:04:32.176Z",
- "trUsed": 178726,
+ "updated": "2026-12-23T06:05:43.041Z",
+ "trUsed": 63492,
  "blocked": false,
  "feeds": {
   "https://www.psypost.org/feed/": 5,
@@ -30,7 +30,7 @@
   "https://news.google.com/rss/search?q=%22Ay%C5%9Fe%20Bilge%20Sel%C3%A7uk%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 3,
   "https://news.google.com/rss/search?q=%22Sinan%20Canan%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://news.google.com/rss/search?q=%22Kemal%20Sayar%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
-  "https://news.google.com/rss/search?q=%22Acar%20Balta%C5%9F%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
+  "https://news.google.com/rss/search?q=%22Acar%20Balta%C5%9F%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": "HATA HTTP 429",
   "https://news.google.com/rss/search?q=%22%C3%9Cst%C3%BCn%20D%C3%B6kmen%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://www.theguardian.com/football/arsenal/rss": 5,
   "https://www.theguardian.com/football/manchestercity/rss": 4,
