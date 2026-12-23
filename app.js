@@ -272,11 +272,15 @@ body.addEventListener('click', async e => {
   const obj = R.flat[s.dataset.i];
   const to = s.dataset.l === 'en' ? 'tr' : 'en';
   s.classList.add('act');
-  const b = document.createElement('span'); b.className = 'bub'; b.textContent = to === 'tr' ? (obj.tr || 'çevriliyor…') : obj.en;
+  const b = document.createElement('span'); b.className = 'bub';
+  const bt = document.createElement('span'); bt.className = 'bub-t'; bt.textContent = to === 'tr' ? (obj.tr || 'çevriliyor…') : obj.en;
+  const bx = document.createElement('button'); bx.className = 'bub-x'; bx.setAttribute('aria-label', 'Kapat'); bx.textContent = '✕';
+  b.append(bt, bx);
+  setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
   s.after(b);
   if (to === 'tr' && !obj.tr) {
-    try { obj.tr = (await trText(obj.en)).trim(); b.textContent = obj.tr; }
-    catch { b.textContent = 'Çeviri alınamadı'; }
+    try { obj.tr = (await trText(obj.en)).trim(); bt.textContent = obj.tr; }
+    catch { bt.textContent = 'Çeviri alınamadı'; }
   }
 });
 
