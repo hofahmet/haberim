@@ -77,12 +77,12 @@ async function load(force) {
   try {
     const r = await fetch('data/index.json' + (force ? '?t=' + Date.now() : ''), { cache: 'no-cache' });
     S.data = await r.json();
-    $('#updated').textContent = 'güncellendi ' + ago(S.data.updated);
+    $('#updated').textContent = 'Güncellendi: ' + ago(S.data.updated);
   } catch (e) {
     $('#updated').textContent = 'bağlantı yok';
     if (!S.data) S.data = { topics: [], items: [] };
   }
-  renderChips(); renderList(); renderSettings();
+  renderChips(); renderList(); renderSettings(); renderStats();
   if (!LS.get('onboarded', false) && S.data.topics.length) openOnb();
 }
 
@@ -118,32 +118,69 @@ function renderChips() {
 }
 $('#chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; S.chip = b.dataset.c; renderChips(); renderList(); scrollTo(0, 0); };
 
-function renderList() {
+const mins = i => i.words ? Math.max(1, Math.round(i.words / 200)) + ' dk okuma' : '';
+const imgTag = (i, cls) => i.img ? `<img class="${cls}" src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+function visibleItems(chip) {
   const on = new Set(activeTopics().map(t => t.id));
-  const tmap = Object.fromEntries(S.data.topics.map(t => [t.id, t]));
-  let items = S.data.items.filter(i => on.has(i.topic) && (S.chip === 'all' || i.topic === S.chip));
+  let items = S.data.items.filter(i => on.has(i.topic) && (chip === 'all' || i.topic === chip));
   if (S.hideread) items = items.filter(i => !S.read.has(i.id));
-  // "Tümü"de aynı haber birden çok konuda olabilir
-  const seen = new Set(); items = items.filter(i => !seen.has(i.id) && seen.add(i.id));
-  if (!items.length) { $('#list').innerHTML = `<div class="empty">Burada henüz haber yok.<br>Biraz sonra tekrar bak ya da Ayarlar'dan konu aç.</div>`; return; }
-  $('#list').innerHTML = items.map(i => {
-    const t = tmap[i.topic] || {};
-    const mins = i.words ? Math.max(1, Math.round(i.words / 200)) + ' dk' : '';
-    return `<a class="card ${S.read.has(i.id) ? 'read' : ''}" data-id="${i.id}" href="${esc(i.link)}">
-      <div class="meta"><span class="badge">${t.emoji || ''} ${esc(t.name || '')}</span><span>${esc(i.source || '')}</span><span>· ${ago(i.date)}</span>${mins ? `<span>· ${mins}</span>` : ''}${i.lang === 'en' && !i.hasBody ? '<span>· özet</span>' : ''}</div>
-      <h4>${esc(i.title)}</h4>
-      ${S.titletr && i.title_tr ? `<div class="ttr">${esc(i.title_tr)}</div>` : ''}
-      ${i.person ? `<div class="sum">👤 ${esc(i.person)}</div>` : i.summary ? `<p class="sum">${esc(S.titletr && i.summary_tr ? i.summary_tr : i.summary)}</p>` : ''}
-    </a>`;
-  }).join('');
+  const seen = new Set(); return items.filter(i => !seen.has(i.id) && seen.add(i.id));
 }
-$('#list').onclick = e => {
-  const c = e.target.closest('.card'); if (!c) return;
-  const it = S.data.items.find(i => i.id === c.dataset.id);
+const tName = id => { const t = S.data.topics.find(t => t.id === id) || {}; return `${t.emoji || ''} ${esc(t.name || '')}`; };
+// Günün Seçkisi: her konudan en doyurucu, görselli, okunmamış yazı
+function picks() {
+  const by = {};
+  for (const i of visibleItems('all')) {
+    if (i.lang !== 'en' || !i.hasBody || S.read.has(i.id) || (i.words || 0) < 350 || /\blive$/i.test(i.title)) continue;
+    const sc = Math.min(i.words, 2500) + (i.img ? 800 : 0) - (Date.now() - new Date(i.date)) / 36e5 * 8;
+    if (!by[i.topic] || sc > by[i.topic].sc) by[i.topic] = { i, sc };
+  }
+  return Object.values(by).sort((a, b) => b.sc - a.sc).slice(0, 6).map(x => x.i);
+}
+function cardHTML(i, big) {
+  const read = S.read.has(i.id) ? 'read' : '';
+  const ttr = S.titletr && i.title_tr ? `<div class="ttr">${esc(i.title_tr)}</div>` : '';
+  const meta = `<div class="meta"><span class="kick">${tName(i.topic)}</span><span>${esc(i.source || '')}</span><span>${ago(i.date)}</span>${mins(i) ? `<span>${mins(i)}</span>` : ''}</div>`;
+  if (big && i.img) return `<a class="card big ${read}" data-id="${i.id}" href="${esc(i.link)}">${imgTag(i, 'cimg')}<div class="cb">${meta}<h4>${esc(i.title)}</h4>${ttr}${i.summary ? `<p class="sum">${esc(S.titletr && i.summary_tr ? i.summary_tr : i.summary)}</p>` : ''}</div></a>`;
+  return `<a class="card row2 ${read}" data-id="${i.id}" href="${esc(i.link)}"><div class="cb">${meta}<h4>${esc(i.title)}</h4>${ttr}${i.person ? `<div class="sum">👤 ${esc(i.person)}</div>` : ''}</div>${imgTag(i, 'thumb')}</a>`;
+}
+function renderList() {
+  const items = visibleItems(S.chip);
+  const pk = S.chip === 'all' ? picks() : [];
+  $('#picks').innerHTML = pk.length ? `<h2 class="sec">Günün Seçkisi</h2><div class="rail">${pk.map(i => `
+    <a class="pick" data-id="${i.id}" href="${esc(i.link)}">${imgTag(i, 'pimg')}<div class="pov">
+      <span class="kick light">${tName(i.topic)} · ${mins(i)}</span><h3>${esc(i.title)}</h3>${S.titletr && i.title_tr ? `<div class="pttr">${esc(i.title_tr)}</div>` : ''}</div></a>`).join('')}</div>
+    <h2 class="sec">Son yazılar</h2>` : '';
+  if (!items.length) { $('#list').innerHTML = `<div class="empty">Burada henüz haber yok.<br>Biraz sonra tekrar bak ya da Ayarlar'dan konu aç.</div>`; return; }
+  $('#list').innerHTML = items.map((i, n) => cardHTML(i, n % 5 === 0)).join('');
+}
+function openItem(e) {
+  const c = e.target.closest('[data-id]'); if (!c) return;
+  const it = S.data.items.find(i => i.id === c.dataset.id); if (!it) return;
   markRead(it.id); c.classList.add('read');
   if (it.lang === 'en') { e.preventDefault(); openReader(it); }
   else { c.target = '_blank'; c.rel = 'noopener'; }
-};
+}
+$('#list').onclick = openItem; $('#picks').onclick = openItem;
+
+/* ---------- Okuma serisi ve günlük hedef ---------- */
+const GOAL = 3;
+const today = () => new Date().toLocaleDateString('sv');
+function logRead() {
+  const log = LS.get('log', {}); log[today()] = (log[today()] || 0) + 1; LS.set('log', log); renderStats();
+}
+function streak() {
+  const log = LS.get('log', {}); let n = 0; const d = new Date();
+  if (!log[today()]) d.setDate(d.getDate() - 1);
+  while (log[d.toLocaleDateString('sv')]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function renderStats() {
+  const c = LS.get('log', {})[today()] || 0, pct = Math.min(100, c / GOAL * 100);
+  $('#stats').innerHTML = `<div class="st"><b>🔥 ${streak()}</b><span>gün seri</span></div>
+    <div class="st goal"><b>${c}/${GOAL}</b><span>günlük hedef</span><i style="width:${pct}%"></i></div>
+    <div class="st"><b>⭐ ${S.words.length}</b><span>kelime</span></div>`;
+}
 function markRead(id) { S.read.add(id); LS.set('read', [...S.read].slice(-800)); }
 
 /* ---------- Okuyucu ---------- */
@@ -152,7 +189,8 @@ async function openReader(it, fromPop) {
   if (!fromPop) history.pushState({ r: it.id }, '', '#' + it.id);
   $('#reader').hidden = false; $('#reader').scrollTop = 0; document.body.style.overflow = 'hidden';
   $('#r-link').style.visibility = it.link ? '' : 'hidden'; if (it.link) $('#r-link').href = it.link;
-  $('#r-body').innerHTML = '<p class="muted">Yükleniyor…</p>';
+  $('#r-body').classList.toggle('plain', !!it.art);
+  $('#r-body').innerHTML = '<p class="muted">Yükleniyor…</p>'; $('#prog').style.width = '0';
   let art = it.art || null; // hazır içerik (konuşma metinleri vb.) doğrudan verilebilir
   if (!art && it.hasBody) { try { art = await (await fetch('data/a/' + it.id + '.json')).json(); } catch { } }
   if (!art) { // tam metin yoksa özet ile okut
@@ -167,7 +205,7 @@ async function openReader(it, fromPop) {
 function sentHTML(s, lang) {
   const t = lang === 'tr' ? (s.tr || '…') : s.en;
   if (lang === 'tr') return esc(t);
-  return esc(t).replace(/[A-Za-z][A-Za-z'’\-]*/g, m => `<span class="w">${m}</span>`);
+  return esc(t.replace(/(double|single) quotation mark/gi, '')).replace(/[A-Za-z][A-Za-z'’\-]*/g, m => `<span class="w">${m}</span>`);
 }
 function renderReader() {
   const { it, art } = R; const m = S.mode;
@@ -177,13 +215,16 @@ function renderReader() {
   const sp = (s) => { const i = k++; if (i) R.flat[i] = s; return `<span class="s" data-i="${i}" data-l="${base}">${sentHTML(s, base)}</span> `; };
   let h = '';
   if (!S.hintSeen) h += `<div class="hint" id="hint">👆 Cümleye dokun: çevirisi balonda açılır. Kelimeye basılı tut: anlamı çıkar.</div>`;
-  h += `<h1>${sp(R.title)}</h1><div class="rmeta">${it.meta ? esc(it.meta) : `${esc(it.source || '')} · ${ago(it.date)}`}</div>`;
+  h += (it.img ? `<div class="hero">${imgTag(it, 'himg')}</div>` : '') + `<div class="kick">${it.kick ? esc(it.kick) : tName(it.topic)}</div><h1>${sp(R.title)}</h1><div class="rmeta">${it.meta ? esc(it.meta) : `${esc(it.source || '')} · ${ago(it.date)}${mins(it) ? ' · ' + mins(it) : ''}`}</div>`;
   for (const p of art.body) {
     const inner = p.s.map(sp).join('');
     h += p.h ? `<h3>${inner}</h3>` : p.who ? `<p class="dl ${p.me ? 'me' : ''}"><b class="who">${esc(p.who)}</b>${inner}</p>` : `<p>${inner}</p>`;
     if (m === 'both') h += `<div class="ptr">${p.s.map(s => esc(s.tr || '…')).join(' ')}</div>`;
   }
   if (art.short) h += `<p class="hint">Bu haberin yalnızca özeti var. Tamamı için sağ üstteki ↗ ile kaynağa gidebilirsin.</p>`;
+  const next = it.art ? [] : visibleItems(it.topic).concat(visibleItems('all')).filter((x, n, a) => x.id !== it.id && x.lang === 'en' && x.hasBody && !S.read.has(x.id) && a.findIndex(y => y.id === x.id) === n).slice(0, 3);
+  h += `<div class="end"><button class="go" id="r-done">${R.done ? '✓ Okundu' : 'Bitirdim ✓'}</button>
+    ${next.length ? `<h2 class="sec">Sıradaki okuma</h2>${next.map(x => cardHTML(x, false)).join('')}` : ''}</div>`;
   $('#r-body').innerHTML = h;
 }
 async function fillMissing() {
@@ -197,6 +238,7 @@ async function fillMissing() {
     if (cur === R) document.querySelectorAll('#r-body .s[data-l="tr"]').forEach(el => el.innerHTML = sentHTML(R.flat[el.dataset.i], 'tr'));
   } catch (e) { toast('Çeviri şu an alınamadı'); }
 }
+$('#reader').addEventListener('scroll', () => { const r = $('#reader'); $('#prog').style.width = Math.min(100, r.scrollTop / Math.max(1, r.scrollHeight - r.clientHeight) * 100) + '%'; }, { passive: true });
 function closeBubbles() { document.querySelectorAll('#r-body .bub').forEach(b => b.remove()); document.querySelectorAll('#r-body .s.act').forEach(x => x.classList.remove('act')); }
 function closeReader() { $('#reader').hidden = true; document.body.style.overflow = ''; hidePop(); R = null; }
 $('#r-back').onclick = () => history.back();
@@ -216,6 +258,9 @@ body.addEventListener('pointermove', e => { if (press && Math.hypot(e.clientX - 
 body.addEventListener('contextmenu', e => e.preventDefault());
 body.addEventListener('click', async e => {
   if (press?.long) { press = null; return; }
+  if (e.target.id === 'r-done') { if (!R.done) { R.done = true; logRead(); e.target.textContent = '✓ Okundu'; const c = LS.get('log', {})[today()]; toast(c >= GOAL ? '🎉 Günlük hedef tamam!' : `Harika! Bugün ${c}/${GOAL}`); } return; }
+  const nx = e.target.closest('.end [data-id]');
+  if (nx) { e.preventDefault(); const it = S.data.items.find(i => i.id === nx.dataset.id); markRead(it.id); history.replaceState({ r: it.id }, '', '#' + it.id); return openReader(it, true); }
   if (e.target.closest('.bub')) return closeBubbles();
   const s = e.target.closest('.s'); if (!s) return;
   hidePop();
@@ -258,7 +303,7 @@ $('#pop-say').onclick = () => say(curWord.w);
 $('#pop-sent').onclick = () => say(curWord.ex);
 $('#pop-save').onclick = () => {
   if (S.words.some(x => x.w.toLowerCase() === curWord.w.toLowerCase())) return toast('Zaten kayıtlı');
-  S.words.unshift({ ...curWord, d: Date.now() }); LS.set('words', S.words); toast('⭐ Kaydedildi'); renderWords();
+  S.words.unshift({ ...curWord, d: Date.now() }); LS.set('words', S.words); toast('⭐ Kaydedildi'); renderWords(); renderStats();
 };
 
 /* ---------- Kelimeler ---------- */
@@ -297,4 +342,5 @@ $('#refresh').onclick = () => load(true);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 history.replaceState(null, '', location.pathname);
+$('#today').textContent = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
 load();

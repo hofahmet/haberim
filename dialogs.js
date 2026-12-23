@@ -93,7 +93,7 @@
     cur = d;
     const body = d.lines.map(l => ({ who: d.who[l.k], me: l.k === 'Y', s: [l] }));
     if (d.extra.length) body.push({ h: true, s: [{ en: 'Useful phrases', tr: 'İşine yarayacak kalıplar' }] }, ...d.extra.map(s => ({ s: [s] })));
-    openReader({ id: 'talk-' + d.id, meta: `${d.emoji} ${d.tr}`, art: { title: d.en, title_tr: d.tr, body } });
+    openReader({ id: 'talk-' + d.id, kick: 'Konuşma', meta: `${d.emoji} ${d.tr}`, art: { title: d.en, title_tr: d.tr, body } });
     D.done.add(d.id); LS.set('talkDone', [...D.done]); render();
   }
 

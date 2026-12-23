@@ -5,10 +5,11 @@
 .talk-card b,.talk-card small{display:block}
 .talk-card small{color:var(--mu);font-size:13px}
 .talk-card.done::after{content:"✓";margin-left:auto;color:var(--tr);font-weight:700}
-#talk-play{margin:0 0 16px;font-size:15px}
+#talk-play{font-family:var(--ui);margin:0 0 16px;font-size:15px}
 .rbody .dl{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 14px;margin:0 12% 10px 0}
 .rbody .dl.me{margin:0 0 10px 12%;border-color:var(--ac)}
 .rbody .dl.now{box-shadow:0 0 0 2px var(--ac)}
-.rbody .dl .who{display:block;font-size:12px;color:var(--mu);line-height:1.4}
+.rbody .dl .who{font-family:var(--ui);display:block;font-size:12px;color:var(--mu);line-height:1.6}
 .rbody .dl + .ptr{margin:-4px 12% 14px 0}
 .rbody .dl.me + .ptr{margin:-4px 0 14px 12%}
+.rbody.plain > p:first-of-type::first-letter{float:none;font-family:inherit;font-size:inherit;line-height:inherit;padding:0;font-weight:inherit;color:inherit}

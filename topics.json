@@ -51,6 +51,7 @@
   "name": "Beyin ve Bilim",
   "emoji": "🔬",
   "feeds": [
+   "https://nautil.us/feed/",
    "https://www.quantamagazine.org/feed/",
    "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml",
    "https://knowablemagazine.org/rss"
@@ -63,6 +64,7 @@
   "emoji": "💡",
   "feeds": [
    "https://aeon.co/feed.rss",
+   "https://www.noemamag.com/feed/",
    "https://www.theguardian.com/news/series/the-long-read/rss"
   ],
   "desc": "Düşündüren uzun yazılar ve denemeler"
