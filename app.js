@@ -176,7 +176,7 @@ function renderReader() {
   let k = 0; R.flat = [R.title];
   const sp = (s) => { const i = k++; if (i) R.flat[i] = s; return `<span class="s" data-i="${i}" data-l="${base}">${sentHTML(s, base)}</span> `; };
   let h = '';
-  if (!S.hintSeen) h += `<div class="hint" id="hint">👆 Cümleye dokun: dili değişir. Kelimeye basılı tut: anlamı çıkar.</div>`;
+  if (!S.hintSeen) h += `<div class="hint" id="hint">👆 Cümleye dokun: çevirisi balonda açılır. Kelimeye basılı tut: anlamı çıkar.</div>`;
   h += `<h1>${sp(R.title)}</h1><div class="rmeta">${esc(it.source || '')} · ${ago(it.date)}</div>`;
   for (const p of art.body) {
     const inner = p.s.map(sp).join('');
@@ -197,6 +197,7 @@ async function fillMissing() {
     if (cur === R) document.querySelectorAll('#r-body .s[data-l="tr"]').forEach(el => el.innerHTML = sentHTML(R.flat[el.dataset.i], 'tr'));
   } catch (e) { toast('Çeviri şu an alınamadı'); }
 }
+function closeBubbles() { document.querySelectorAll('#r-body .bub').forEach(b => b.remove()); document.querySelectorAll('#r-body .s.act').forEach(x => x.classList.remove('act')); }
 function closeReader() { $('#reader').hidden = true; document.body.style.overflow = ''; hidePop(); R = null; }
 $('#r-back').onclick = () => history.back();
 addEventListener('popstate', () => { if (!$('#reader').hidden) closeReader(); });
@@ -215,15 +216,23 @@ body.addEventListener('pointermove', e => { if (press && Math.hypot(e.clientX - 
 body.addEventListener('contextmenu', e => e.preventDefault());
 body.addEventListener('click', async e => {
   if (press?.long) { press = null; return; }
+  if (e.target.closest('.bub')) return closeBubbles();
   const s = e.target.closest('.s'); if (!s) return;
   hidePop();
   if (!S.hintSeen) { S.hintSeen = true; LS.set('hintSeen', true); $('#hint')?.remove(); }
+  // Çeviri, cümlenin bittiği yerde açılan balonda gösterilir; tekrar dokununca kapanır
+  const open = s.nextElementSibling?.classList.contains('bub');
+  closeBubbles();
+  if (open) return;
   const obj = R.flat[s.dataset.i];
   const to = s.dataset.l === 'en' ? 'tr' : 'en';
-  if (to === 'tr' && !obj.tr) { s.classList.add('act'); try { obj.tr = (await trText(obj.en)).trim(); } catch { toast('Çeviri alınamadı'); s.classList.remove('act'); return; } }
-  s.dataset.l = to; s.innerHTML = sentHTML(obj, to);
-  const base = S.mode === 'tr' ? 'tr' : 'en';
-  s.classList.toggle('flip', to !== base); s.classList.toggle('act', to !== base);
+  s.classList.add('act');
+  const b = document.createElement('span'); b.className = 'bub'; b.textContent = to === 'tr' ? (obj.tr || 'çevriliyor…') : obj.en;
+  s.after(b);
+  if (to === 'tr' && !obj.tr) {
+    try { obj.tr = (await trText(obj.en)).trim(); b.textContent = obj.tr; }
+    catch { b.textContent = 'Çeviri alınamadı'; }
+  }
 });
 
 let curWord = null;

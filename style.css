@@ -65,3 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .onb-bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
 .go{display:block;width:100%;max-width:520px;margin:0 auto;background:var(--ac);color:var(--bg);border-radius:14px;padding:14px;font-size:17px;font-weight:600}
 .go:disabled{opacity:.4}
+
+.bub{display:block;position:relative;margin:10px 0 12px;padding:10px 14px;background:var(--card);color:var(--tr);border:1px solid var(--tr);border-radius:14px;font-size:.92em;line-height:1.5;box-shadow:0 4px 14px #0002;animation:bub .15s ease-out}
+.bub::before{content:"";position:absolute;top:-7px;left:22px;width:12px;height:12px;background:var(--card);border-left:1px solid var(--tr);border-top:1px solid var(--tr);transform:rotate(45deg)}
+@keyframes bub{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
