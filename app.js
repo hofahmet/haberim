@@ -333,7 +333,7 @@ $('#topic-toggles').onchange = e => { const id = e.target.dataset.t; S.topicOn[i
 $('#opt-titletr').onchange = e => { S.titletr = e.target.checked; LS.set('titletr', S.titletr); renderList(); };
 $('#opt-hideread').onchange = e => { S.hideread = e.target.checked; LS.set('hideread', S.hideread); renderList(); };
 /* ---------- Görünüm: tema ve yazı boyutu (her yerde aynı ayar) ---------- */
-const THEMES = [['auto', 'Otomatik'], ['light', 'Açık'], ['sepia', 'Sepya'], ['dark', 'Koyu']];
+const THEMES = [['auto', 'Otomatik'], ['light', 'Açık'], ['paper', 'Kağıt'], ['sepia', 'Sepya'], ['dark', 'Koyu']];
 function applyTheme() {
   const t = LS.get('theme', 'auto'), r = document.documentElement;
   if (t === 'auto') r.removeAttribute('data-theme'); else r.dataset.theme = t;
