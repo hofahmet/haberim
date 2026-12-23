@@ -1,4 +1,4 @@
-const V = 'haberim-v8';
+const V = 'haberim-v9';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js', 'roleplay.js', 'dialogs.css', 'manifest.webmanifest', 'icons/icon-192.png',
   ...['01-havayolu', '02-ulasim', '03-konaklama', '04-yeme-icme', '05-alisveris', '06-eglence', '07-saglik', '08-hizmetler', '09-okul', '10-is', '11-ev', '12-sosyal'].map(f => `dialogs/${f}.txt`),
   'matematik.css', 'matematik.js', ...['program', 'dersler', 'okunus', 'terimler', 'kaliplar'].map(k => `matematik/${k}.json`)];

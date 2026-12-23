@@ -240,7 +240,7 @@ async function fillMissing() {
 }
 $('#reader').addEventListener('scroll', () => { const r = $('#reader'); $('#prog').style.width = Math.min(100, r.scrollTop / Math.max(1, r.scrollHeight - r.clientHeight) * 100) + '%'; }, { passive: true });
 function closeBubbles() { document.querySelectorAll('#r-body .bub').forEach(b => b.remove()); document.querySelectorAll('#r-body .s.act').forEach(x => x.classList.remove('act')); }
-function closeReader() { $('#reader').hidden = true; document.body.style.overflow = ''; hidePop(); R = null; }
+function closeReader() { $('#r-ty').hidden = true; $('#reader').hidden = true; document.body.style.overflow = ''; hidePop(); R = null; }
 $('#r-back').onclick = () => history.back();
 addEventListener('popstate', e => { if (!$('#reader').hidden && !e.state?.r) closeReader(); });
 $('#r-mode').onclick = e => { const b = e.target.closest('button'); if (!b || !R) return; S.mode = b.dataset.m; LS.set('mode', S.mode); renderReader(); };
@@ -258,6 +258,7 @@ body.addEventListener('pointermove', e => { if (press && Math.hypot(e.clientX - 
 body.addEventListener('contextmenu', e => e.preventDefault());
 body.addEventListener('click', async e => {
   if (press?.long) { press = null; return; }
+  if (!$('#r-ty').hidden) { $('#r-ty').hidden = true; return; }
   if (e.target.id === 'r-done') { if (!R.done) { R.done = true; logRead(); e.target.textContent = '✓ Okundu'; const c = LS.get('log', {})[today()]; toast(c >= GOAL ? '🎉 Günlük hedef tamam!' : `Harika! Bugün ${c}/${GOAL}`); } return; }
   const nx = e.target.closest('.end [data-id]');
   if (nx) { e.preventDefault(); const it = S.data.items.find(i => i.id === nx.dataset.id); markRead(it.id); history.replaceState({ r: it.id }, '', '#' + it.id); return openReader(it, true); }
@@ -331,8 +332,30 @@ function renderSettings() {
 $('#topic-toggles').onchange = e => { const id = e.target.dataset.t; S.topicOn[id] = e.target.checked; LS.set('topicOn', S.topicOn); renderChips(); renderList(); };
 $('#opt-titletr').onchange = e => { S.titletr = e.target.checked; LS.set('titletr', S.titletr); renderList(); };
 $('#opt-hideread').onchange = e => { S.hideread = e.target.checked; LS.set('hideread', S.hideread); renderList(); };
-function setFs(d) { S.fs = Math.min(26, Math.max(14, S.fs + d)); LS.set('fs', S.fs); document.documentElement.style.setProperty('--fs', S.fs + 'px'); toast('Yazı boyutu ' + S.fs); }
-$('#font-up').onclick = () => setFs(1); $('#font-down').onclick = () => setFs(-1);
+/* ---------- Görünüm: tema ve yazı boyutu (her yerde aynı ayar) ---------- */
+const THEMES = [['auto', 'Otomatik'], ['light', 'Açık'], ['sepia', 'Sepya'], ['dark', 'Koyu']];
+function applyTheme() {
+  const t = LS.get('theme', 'auto'), r = document.documentElement;
+  if (t === 'auto') r.removeAttribute('data-theme'); else r.dataset.theme = t;
+  const bg = getComputedStyle(r).getPropertyValue('--bg').trim();
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', bg || '#faf7f0');
+}
+function tyHTML() {
+  const t = LS.get('theme', 'auto');
+  return `<h5>Tema</h5><div class="themes">${THEMES.map(([k, n]) => `<button class="th ${t === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('')}</div>
+    <h5>Yazı boyutu</h5><div class="fsr"><button class="a1" data-fs="-1">A−</button><input type="range" min="14" max="30" value="${S.fs}" data-fsr><button class="a2" data-fs="1">A+</button><b>${S.fs}</b></div>`;
+}
+function renderTy() { ['#r-ty', '#set-ty'].forEach(s => { const el = $(s); if (el && (s === '#set-ty' || !el.hidden)) el.innerHTML = tyHTML(); }); }
+function setFs(v) { S.fs = Math.min(30, Math.max(14, v)); LS.set('fs', S.fs); document.documentElement.style.setProperty('--fs', S.fs + 'px'); document.querySelectorAll('.fsr b').forEach(b => b.textContent = S.fs); document.querySelectorAll('[data-fsr]').forEach(i => i.value = S.fs); }
+function tyClick(e) {
+  const th = e.target.closest('[data-t]'); const f = e.target.closest('[data-fs]');
+  if (th) { LS.set('theme', th.dataset.t); applyTheme(); renderTy(); }
+  if (f) setFs(S.fs + +f.dataset.fs);
+}
+function tyInput(e) { if (e.target.matches('[data-fsr]')) setFs(+e.target.value); }
+['#r-ty', '#set-ty'].forEach(s => { const el = $(s); if (!el) return; el.addEventListener('click', tyClick); el.addEventListener('input', tyInput); });
+$('#r-aa').onclick = () => { const p = $('#r-ty'); p.hidden = !p.hidden; if (!p.hidden) p.innerHTML = tyHTML(); };
+applyTheme(); renderTy();
 
 /* ---------- Sekmeler ---------- */
 document.querySelector('.tabbar').onclick = e => {

@@ -60,8 +60,7 @@
   <section class="pad">
     <h3>Okuma</h3>
     <label class="row">Başlıkların altında Türkçesi <input type="checkbox" id="opt-titletr"></label>
-    <label class="row">Yazı boyutu
-      <span><button class="btn" id="font-down">A−</button> <button class="btn" id="font-up">A+</button></span></label>
+    <div id="set-ty" class="ty" style="position:static;margin:8px 0;box-shadow:none"></div>
     <label class="row">Okunanları gizle <input type="checkbox" id="opt-hideread"></label>
   </section>
   <section class="pad">
@@ -88,8 +87,9 @@
     <div class="seg" id="r-mode">
       <button data-m="en">EN</button><button data-m="tr">TR</button><button data-m="both">EN+TR</button>
     </div>
-    <a id="r-link" class="icon" target="_blank" rel="noopener" aria-label="Kaynağa git">↗</a>
+    <span><button id="r-aa" class="icon aa" aria-label="Görünüm">Aa</button><a id="r-link" class="icon" target="_blank" rel="noopener" aria-label="Kaynağa git">↗</a></span>
   </header>
+  <div id="r-ty" class="ty" hidden></div>
   <div id="r-body" class="rbody"></div>
 </article>
 
