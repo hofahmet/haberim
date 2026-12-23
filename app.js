@@ -242,7 +242,7 @@ $('#reader').addEventListener('scroll', () => { const r = $('#reader'); $('#prog
 function closeBubbles() { document.querySelectorAll('#r-body .bub').forEach(b => b.remove()); document.querySelectorAll('#r-body .s.act').forEach(x => x.classList.remove('act')); }
 function closeReader() { $('#reader').hidden = true; document.body.style.overflow = ''; hidePop(); R = null; }
 $('#r-back').onclick = () => history.back();
-addEventListener('popstate', () => { if (!$('#reader').hidden) closeReader(); });
+addEventListener('popstate', e => { if (!$('#reader').hidden && !e.state?.r) closeReader(); });
 $('#r-mode').onclick = e => { const b = e.target.closest('button'); if (!b || !R) return; S.mode = b.dataset.m; LS.set('mode', S.mode); renderReader(); };
 
 // Dokun = cümleyi çevir, basılı tut = kelime anlamı
