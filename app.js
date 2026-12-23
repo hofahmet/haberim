@@ -151,10 +151,10 @@ let R = null; // { it, art, sents: [{en,tr}] }
 async function openReader(it, fromPop) {
   if (!fromPop) history.pushState({ r: it.id }, '', '#' + it.id);
   $('#reader').hidden = false; $('#reader').scrollTop = 0; document.body.style.overflow = 'hidden';
-  $('#r-link').href = it.link;
+  $('#r-link').style.visibility = it.link ? '' : 'hidden'; if (it.link) $('#r-link').href = it.link;
   $('#r-body').innerHTML = '<p class="muted">Yükleniyor…</p>';
-  let art = null;
-  if (it.hasBody) { try { art = await (await fetch('data/a/' + it.id + '.json')).json(); } catch { } }
+  let art = it.art || null; // hazır içerik (konuşma metinleri vb.) doğrudan verilebilir
+  if (!art && it.hasBody) { try { art = await (await fetch('data/a/' + it.id + '.json')).json(); } catch { } }
   if (!art) { // tam metin yoksa özet ile okut
     const sg = new Intl.Segmenter('en', { granularity: 'sentence' });
     const s = it.summary ? [...sg.segment(it.summary)].map(x => ({ en: x.segment.trim() })).filter(x => x.en) : [];
@@ -177,10 +177,10 @@ function renderReader() {
   const sp = (s) => { const i = k++; if (i) R.flat[i] = s; return `<span class="s" data-i="${i}" data-l="${base}">${sentHTML(s, base)}</span> `; };
   let h = '';
   if (!S.hintSeen) h += `<div class="hint" id="hint">👆 Cümleye dokun: çevirisi balonda açılır. Kelimeye basılı tut: anlamı çıkar.</div>`;
-  h += `<h1>${sp(R.title)}</h1><div class="rmeta">${esc(it.source || '')} · ${ago(it.date)}</div>`;
+  h += `<h1>${sp(R.title)}</h1><div class="rmeta">${it.meta ? esc(it.meta) : `${esc(it.source || '')} · ${ago(it.date)}`}</div>`;
   for (const p of art.body) {
     const inner = p.s.map(sp).join('');
-    h += p.h ? `<h3>${inner}</h3>` : `<p>${inner}</p>`;
+    h += p.h ? `<h3>${inner}</h3>` : p.who ? `<p class="dl ${p.me ? 'me' : ''}"><b class="who">${esc(p.who)}</b>${inner}</p>` : `<p>${inner}</p>`;
     if (m === 'both') h += `<div class="ptr">${p.s.map(s => esc(s.tr || '…')).join(' ')}</div>`;
   }
   if (art.short) h += `<p class="hint">Bu haberin yalnızca özeti var. Tamamı için sağ üstteki ↗ ile kaynağa gidebilirsin.</p>`;
@@ -289,7 +289,7 @@ $('#font-up').onclick = () => setFs(1); $('#font-down').onclick = () => setFs(-1
 document.querySelector('.tabbar').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('.tabbar button').forEach(x => x.classList.toggle('on', x === b));
-  ['news', 'words', 'settings'].forEach(v => $('#view-' + v).hidden = v !== b.dataset.view);
+  document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'view-' + b.dataset.view);
   if (b.dataset.view === 'words') renderWords();
   scrollTo(0, 0);
 };
