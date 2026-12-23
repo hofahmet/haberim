@@ -13,6 +13,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dialogs.css">
 </head>
 <body>
 <header class="top">
@@ -24,6 +25,14 @@
 <main id="view-news" class="view">
   <nav id="chips" class="chips"></nav>
   <div id="list"></div>
+</main>
+
+<main id="view-talk" class="view" hidden>
+  <h2 class="pad">Konuşma</h2>
+  <p class="pad muted" id="talk-count">Mekanlara göre günlük İngilizce konuşmalar</p>
+  <input id="talk-q" type="search" placeholder="Mekan ara: sinema, otel, doktor…" aria-label="Mekan ara">
+  <nav id="talk-chips" class="chips"></nav>
+  <div id="talk-list"></div>
 </main>
 
 <main id="view-words" class="view" hidden>
@@ -59,6 +68,7 @@
 
 <nav class="tabbar">
   <button data-view="news" class="on"><span>📰</span>Haberler</button>
+  <button data-view="talk"><span>💬</span>Konuşma</button>
   <button data-view="words"><span>⭐</span>Kelimeler</button>
   <button data-view="settings"><span>⚙️</span>Ayarlar</button>
 </nav>
@@ -95,5 +105,6 @@
 <div id="toast" class="toast" hidden></div>
 
 <script src="app.js"></script>
+<script src="dialogs.js"></script>
 </body>
 </html>
