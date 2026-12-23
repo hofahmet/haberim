@@ -18,6 +18,8 @@ const TR_BUDGET = Number(process.env.TR_BUDGET || 200000); // tur başına çevi
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
 const log = (...a) => console.log(...a);
+const LOW = /[–-]\s*(\w+\s)?live$|\blive (updates|blog|coverage|reaction)|\blive:|as it happened|quiz|crossword|podcast|^watch:|in pictures|photos of the (day|week)|newsletter|^video:/i;
+let backfill = 0;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12);
 const vc = new VirtualConsole();
@@ -64,7 +66,8 @@ function parseFeed(body) {
       date: isNaN(date) ? new Date() : date,
       summaryHtml: txt(it.description) || txt(it.summary) || '',
       contentHtml: txt(it['content:encoded']) || txt(it.content) || '',
-      source: strip(txt(it.source)) || ''
+      source: strip(txt(it.source)) || '',
+      img: feedImage(it)
     };
   }).filter(i => i.title && /^https?:/.test(i.link));
 }
@@ -77,7 +80,7 @@ function paragraphsFromHtml(html) {
   doc.querySelectorAll('p,h2,h3,blockquote,li').forEach(n => {
     if (n.closest('li') && n.tagName !== 'LI') return;
     if (n.tagName === 'P' && n.closest('blockquote')) return;
-    const t = clean(n.textContent || '');
+    const t = clean((n.textContent || '').replace(/(double|single) quotation mark/gi, ''));
     if (!t || JUNK.test(t)) return;
     const h = /^H[23]$/.test(n.tagName);
     if (!h && t.length < 40) return;
@@ -94,11 +97,31 @@ function paragraphsFromHtml(html) {
   return res;
 }
 
+function feedImage(it) {
+  const pick = v => { const a = [].concat(v || []).filter(x => x && x['@url'] && !/video|audio/.test(x['@type'] || x['@medium'] || ''));
+    a.sort((x, y) => (+y['@width'] || 0) - (+x['@width'] || 0)); return a[0]?.['@url']; };
+  let u = pick(it['media:content']) || pick(it['media:group']?.['media:content']) || pick(it['media:thumbnail']);
+  const enc = [].concat(it.enclosure || []).find(e => /image/.test(e['@type'] || ''));
+  if (!u && enc) u = enc['@url'];
+  if (!u) { const m = (txt(it['content:encoded']) + txt(it.description) + txt(it.content)).match(/<img[^>]+src=["']([^"']+)["']/i); if (m) u = m[1]; }
+  return u && /^https:/.test(u) ? u.replace(/&amp;/g, '&') : null;
+}
+function ogImage(html) {
+  const m = html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]*content=["']([^"']+)["']/i)
+    || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:image|twitter:image)["']/i);
+  return m && /^https:/.test(m[1]) ? m[1].replace(/&amp;/g, '&') : null;
+}
+async function pageImage(link) { try { return ogImage((await get(link, 12000)).text); } catch { return null; } }
+
 async function extract(item) {
   let paras = item.contentHtml ? paragraphsFromHtml(item.contentHtml) : [];
-  if (paras.reduce((n, p) => n + p.t.length, 0) > 1500) return paras;
+  if (paras.reduce((n, p) => n + p.t.length, 0) > 1500) {
+    if (!item.img) item.img = await pageImage(item.link);
+    return paras;
+  }
   try {
     const { text, url } = await get(item.link);
+    item.img = ogImage(text) || item.img;
     const dom = new JSDOM(text, { url, virtualConsole: vc });
     const art = new Readability(dom.window.document).parse();
     if (art?.content) {
@@ -200,13 +223,17 @@ async function main() {
     }
     cand.sort((a, b) => b.date - a.date);
     const seenT = new Set();
+    cand = cand.filter(i => !LOW.test(i.title));
     cand = cand.filter(i => { const k = i.title.toLowerCase().slice(0, 60); if (seenT.has(k)) return false; seenT.add(k); return true; })
       .slice(0, tp.max || PER_TOPIC);
 
     for (const it of cand) {
       const id = hash(it.link);
       const old = prevById.get(id);
-      if (old && (old.lang === 'tr' || old.hasBody || old.tried)) { fresh.push({ ...old, topic: tp.id }); continue; }
+      if (old && (old.lang === 'tr' || old.hasBody || old.tried)) {
+        if (old.lang === 'en' && !old.imgTried && backfill++ < 80) { old.img = it.img || await pageImage(old.link); old.imgTried = true; }
+        fresh.push({ ...old, topic: tp.id }); continue;
+      }
       const meta = {
         id, topic: tp.id, lang: it.lang || 'en', title: it.title, source: it.source, link: it.link,
         date: it.date.toISOString(), summary: strip(it.summaryHtml).slice(0, 400), person: it.person
@@ -214,7 +241,7 @@ async function main() {
       if (meta.lang === 'tr') { fresh.push(meta); continue; }
       log('  +', it.title.slice(0, 70));
       const paras = await extract(it);
-      meta.tried = true;
+      meta.tried = true; meta.img = it.img || null; meta.imgTried = true;
       meta.hasBody = paras.length >= 3;
       meta.words = paras.reduce((n, p) => n + p.t.split(/\s+/).length, 0);
       const body = paras.filter(p => !(p.h && meta.title.toLowerCase().includes(p.t.toLowerCase()))).map(p => ({ h: p.h || undefined, s: sentences(p.t).map(en => ({ en })) }));
@@ -233,7 +260,7 @@ async function main() {
   // eski ama hâlâ taze olan önceki haberleri koru (besleme düşürmüş olabilir)
   const ids = new Set(fresh.map(i => i.id));
   for (const o of prev.items) {
-    if (!ids.has(o.id) && now - new Date(o.date) < KEEP_DAYS * 864e5 && topics.some(t => t.id === o.topic)) { fresh.push(o); ids.add(o.id); }
+    if (!ids.has(o.id) && !LOW.test(o.title) && now - new Date(o.date) < KEEP_DAYS * 864e5 && topics.some(t => t.id === o.topic)) { fresh.push(o); ids.add(o.id); }
   }
   // çeviri yarım kalmışları sonraki turda tamamla
   for (const m of fresh) {
