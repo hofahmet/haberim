@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T01:28:48.449Z",
- "trUsed": 48500,
+ "updated": "2026-12-24T10:18:04.509Z",
+ "trUsed": 98246,
  "blocked": false,
  "feeds": {
   "https://www.psypost.org/feed/": 5,
@@ -12,7 +12,7 @@
   "https://theconversation.com/us/education/articles.atom": 0,
   "https://www.theguardian.com/education/rss": 5,
   "https://www.theguardian.com/technology/artificialintelligenceai/rss": 5,
-  "https://www.technologyreview.com/topic/artificial-intelligence/feed": 4,
+  "https://www.technologyreview.com/topic/artificial-intelligence/feed": 5,
   "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": 1,
   "https://www.smithsonianmag.com/rss/history/": 3,
   "https://www.sciencedaily.com/rss/fossils_ruins/archaeology.xml": 0,
@@ -24,7 +24,7 @@
   "https://knowablemagazine.org/rss": 2,
   "https://aeon.co/feed.rss": 4,
   "https://www.noemamag.com/feed/": 0,
-  "https://www.theguardian.com/news/series/the-long-read/rss": 2,
+  "https://www.theguardian.com/news/series/the-long-read/rss": 3,
   "https://feeds.bbci.co.uk/news/world/rss.xml": 5,
   "https://www.theguardian.com/world/rss": 5,
   "https://www.theguardian.com/business/economics/rss": 5,
@@ -35,7 +35,7 @@
   "https://news.google.com/rss/search?q=%22Acar%20Balta%C5%9F%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://news.google.com/rss/search?q=%22%C3%9Cst%C3%BCn%20D%C3%B6kmen%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr": 4,
   "https://www.theguardian.com/football/arsenal/rss": 5,
-  "https://www.theguardian.com/football/manchestercity/rss": 4,
+  "https://www.theguardian.com/football/manchestercity/rss": 5,
   "https://www.theguardian.com/football/barcelona/rss": 0,
   "https://www.theguardian.com/football/realmadrid/rss": 2
  }
