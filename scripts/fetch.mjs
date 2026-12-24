@@ -212,7 +212,7 @@ async function main() {
       for (const f of tp.feeds) {
         try {
           const items = parseFeed((await get(f)).text)
-            .filter(i => now - i.date < MAX_AGE_DAYS * 864e5)
+            .filter(i => now - i.date < (tp.maxAge || MAX_AGE_DAYS) * 864e5)
             .sort((a, b) => b.date - a.date).slice(0, PER_FEED);
           const host = new URL(f).hostname.replace(/^www\.|^feeds\./, '');
           items.forEach(i => i.source = i.source || host);
@@ -231,7 +231,7 @@ async function main() {
       const id = hash(it.link);
       const old = prevById.get(id);
       if (old && (old.lang === 'tr' || old.hasBody || old.tried)) {
-        if (old.lang === 'en' && !old.imgTried && backfill++ < 80) { old.img = it.img || await pageImage(old.link); old.imgTried = true; }
+        if (old.lang === 'en' && !old.imgTried && backfill++ < 150) { old.img = it.img || await pageImage(old.link); old.imgTried = true; }
         fresh.push({ ...old, topic: tp.id }); continue;
       }
       const meta = {
@@ -260,7 +260,11 @@ async function main() {
   // eski ama hâlâ taze olan önceki haberleri koru (besleme düşürmüş olabilir)
   const ids = new Set(fresh.map(i => i.id));
   for (const o of prev.items) {
-    if (!ids.has(o.id) && !LOW.test(o.title) && now - new Date(o.date) < KEEP_DAYS * 864e5 && topics.some(t => t.id === o.topic)) { fresh.push(o); ids.add(o.id); }
+    const tpo = topics.find(t => t.id === o.topic);
+    if (!ids.has(o.id) && tpo && !LOW.test(o.title) && now - new Date(o.date) < Math.max(KEEP_DAYS, tpo.maxAge || 0) * 864e5) {
+      if (o.lang === 'en' && !o.imgTried && backfill++ < 150) { o.img = await pageImage(o.link); o.imgTried = true; }
+      fresh.push(o); ids.add(o.id);
+    }
   }
   // çeviri yarım kalmışları sonraki turda tamamla
   for (const m of fresh) {

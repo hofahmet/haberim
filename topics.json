@@ -21,7 +21,8 @@
    "https://theconversation.com/us/education/articles.atom",
    "https://www.theguardian.com/education/rss"
   ],
-  "desc": "Öğrenme, okul ve eğitim araştırmaları"
+  "desc": "Öğrenme, okul ve eğitim araştırmaları",
+  "maxAge": 8
  },
  {
   "id": "yapay-zeka",
@@ -44,7 +45,8 @@
    "https://www.sciencedaily.com/rss/fossils_ruins/ancient_civilizations.xml",
    "https://www.theguardian.com/science/archaeology/rss"
   ],
-  "desc": "Tarih, arkeoloji ve eski uygarlıklar"
+  "desc": "Tarih, arkeoloji ve eski uygarlıklar",
+  "maxAge": 8
  },
  {
   "id": "beyin-bilim",
@@ -56,7 +58,8 @@
    "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml",
    "https://knowablemagazine.org/rss"
   ],
-  "desc": "Beyin, bilim ve keşifler"
+  "desc": "Beyin, bilim ve keşifler",
+  "maxAge": 8
  },
  {
   "id": "fikir",
@@ -67,7 +70,8 @@
    "https://www.noemamag.com/feed/",
    "https://www.theguardian.com/news/series/the-long-read/rss"
   ],
-  "desc": "Düşündüren uzun yazılar ve denemeler"
+  "desc": "Düşündüren uzun yazılar ve denemeler",
+  "maxAge": 14
  },
  {
   "id": "dunya",
