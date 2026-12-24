@@ -37,9 +37,9 @@
   }
 
   const kucult = s => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/i̇/g, 'i');
-  const kart = d => `<button class="m-kart" data-ders="${d.id}"><span class="e">${d.emoji}</span><span><b>${esc(d.ad)}</b><small>${esc(d.ad_tr)}</small></span>${biten.has(d.id) ? '<span class="ok" aria-label="Çalışıldı">✓</span>' : ''}</button>`;
+  const kart = d => `<button class="m-kart" data-ders="${d.id}"><span class="e">${d.emoji}</span><span><b>${esc(d.ad)}</b><small>${esc(d.ad_tr)}${d.video ? ' · 🎬 video' : ''}</small></span>${biten.has(d.id) ? '<span class="ok" aria-label="Çalışıldı">✓</span>' : ''}</button>`;
   const gunBilgi = n => { const g = veri.program[n - 1]; return g.ders ? { ...veri.dersler.find(d => d.id === g.ders), gorev: g.gorev } : { ad: g.ad, ad_tr: g.ad_tr, gorev: g.gorev, bolum: [{ ad: 'Günün metni', s: g.s }] }; };
-  const gunKart = n => { const g = gunBilgi(n); return `<button class="m-kart" data-gun="${n}"><span class="no">${n}</span><span><b>${esc(g.ad)}</b><small>${esc(g.ad_tr)}</small></span>${gunler.has(n) ? '<span class="ok" aria-label="Okundu">✓</span>' : ''}</button>`; };
+  const gunKart = n => { const g = gunBilgi(n); return `<button class="m-kart" data-gun="${n}"><span class="no">${n}</span><span><b>${esc(g.ad)}</b><small>${esc(g.ad_tr)}${g.video ? ' · 🎬 video' : ''}</small></span>${gunler.has(n) ? '<span class="ok" aria-label="Okundu">✓</span>' : ''}</button>`; };
   const AYLAR = ['1. ay: temel cümleler', '2. ay: konu anlatımı', '3. ay: tam dersler'];
   function programCiz() {
     const top = veri.program.length;
