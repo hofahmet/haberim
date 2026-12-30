@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-30T12:01:03.599Z",
- "trUsed": 126622,
+ "updated": "2026-12-30T19:44:42.298Z",
+ "trUsed": 167016,
  "blocked": false,
  "feeds": {
   "https://www.psypost.org/feed/": 5,
-  "https://www.sciencedaily.com/rss/mind_brain/psychology.xml": 1,
+  "https://www.sciencedaily.com/rss/mind_brain/psychology.xml": 2,
   "https://www.theguardian.com/science/psychology/rss": 3,
   "https://psyche.co/feed": 0,
-  "https://www.sciencedaily.com/rss/mind_brain/intelligence.xml": 4,
+  "https://www.sciencedaily.com/rss/mind_brain/intelligence.xml": 5,
   "https://hechingerreport.org/feed/": 3,
   "https://theconversation.com/us/education/articles.atom": 0,
   "https://www.theguardian.com/education/rss": 5,
@@ -23,7 +23,7 @@
   "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml": 5,
   "https://knowablemagazine.org/rss": 1,
   "https://aeon.co/feed.rss": 5,
-  "https://www.noemamag.com/feed/": 2,
+  "https://www.noemamag.com/feed/": 1,
   "https://www.theguardian.com/news/series/the-long-read/rss": 5,
   "https://feeds.bbci.co.uk/news/world/rss.xml": 5,
   "https://www.theguardian.com/world/rss": 5,
@@ -37,6 +37,6 @@
   "https://www.theguardian.com/football/arsenal/rss": 5,
   "https://www.theguardian.com/football/manchestercity/rss": 5,
   "https://www.theguardian.com/football/barcelona/rss": 0,
-  "https://www.theguardian.com/football/realmadrid/rss": 0
+  "https://www.theguardian.com/football/realmadrid/rss": 1
  }
 }
