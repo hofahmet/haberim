@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31T17:59:59.692Z",
- "trUsed": 136228,
+ "updated": "2026-12-31T23:44:55.325Z",
+ "trUsed": 54355,
  "blocked": false,
  "feeds": {
   "https://www.psypost.org/feed/": 5,
@@ -17,7 +17,7 @@
   "https://www.smithsonianmag.com/rss/history/": 2,
   "https://www.sciencedaily.com/rss/fossils_ruins/archaeology.xml": 5,
   "https://www.sciencedaily.com/rss/fossils_ruins/ancient_civilizations.xml": 3,
-  "https://www.theguardian.com/science/archaeology/rss": 2,
+  "https://www.theguardian.com/science/archaeology/rss": 1,
   "https://nautil.us/feed/": 5,
   "https://www.quantamagazine.org/feed/": 0,
   "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml": 5,
